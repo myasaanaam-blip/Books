@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الكتب</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+            font-weight: bold;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .book-author {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .book-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .book-description {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .book-price {
+            font-size: 1.5em;
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .book-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: opacity 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 مكتبة بيت الكتب</h1>
+            <p>اكتشف عالماً من المعرفة والخيال</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو مؤلف...">
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+            <!-- الكتب سيتم إضافتها هنا بواسطة JavaScript -->
+        </div>
+
+        <footer>
+            <p>&copy; 2026 مكتبة الكتب - جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+    <script>
+        const books = [
+            {
+                id: 1,
+                title: "الحرب والسلام",
+                author: "ليو تولستوي",
+                category: "رواية",
+                description: "رواية تاريخية عظيمة تدور حول الحروب النابليونية",
+                price: "45 ريال",
+                rating: "⭐⭐⭐⭐⭐",
+                icon: "📖"
+            },
+            {
+                id: 2,
+                title: "1984",
+                author: "جورج أورويل",
+                category: "خيال علمي",
+                description: "رواية ديستوبية عن مجتمع شمولي مراقب",
+                price: "35 ريال",
+                rating: "⭐⭐⭐⭐⭐",
+                icon: "🔮"
+            },
+            {
+                id: 3,
+                title: "الفهرس",
+                author: "دان براون",
+                category: "إثارة",
+                description: "رواية غموض وإثارة عن رموز دينية",
+                price: "40 ريال",
+                rating: "⭐⭐⭐⭐",
+                icon: "🔐"
+            },
+            {
+                id: 4,
+                title: "الأب الغني والأب الفقير",
+                author: "روبير كيوساكي",
+                category: "تطوير ذاتي",
+                description: "كتاب عن المال والاستثمار والحرية المالية",
+                price: "30 ريال",
+                rating: "⭐⭐⭐⭐⭐",
+                icon: "💰"
+            },
+            {
+                id: 5,
+                title: "ساحر أوز",
+                author: "إل فرانك بوم",
+                category: "خيال",
+                description: "قصة خيالية عن فتاة تسافر إلى عالم سحري",
+                price: "25 ريال",
+                rating: "⭐⭐⭐⭐",
+                icon: "✨"
+            },
+            {
+                id: 6,
+                title: "الجريمة والعقاب",
+                author: "فيودور دوستويفسكي",
+                category: "رواية",
+                description: "رواية نفسية عميقة عن الذنب والخلاص",
+                price: "50 ريال",
+                rating: "⭐⭐⭐⭐⭐",
+                icon: "🎭"
+            },
+            {
+                id: 7,
+                title: "العادات الذرية",
+                author: "جيمس كلير",
+                category: "تطوير ذاتي",
+                description: "كتاب عن كيفية بناء عادات جيدة والتخلص من السيئة",
+                price: "38 ريال",
+                rating: "⭐⭐⭐⭐⭐",
+                icon: "🎯"
+            },
+            {
+                id: 8,
+                title: "الصفر والواحد",
+                author: "بيتر ثيل",
+                category: "ريادة أعمال",
+                description: "كتاب عن الابتكار وبناء الشركات الناشئة",
+                price: "42 ريال",
+                rating: "⭐⭐⭐⭐",
+                icon: "🚀"
+            },
+            {
+                id: 9,
+                title: "الأميرة والضفدع",
+                author: "ديزني",
+                category: "أطفال",
+                description: "قصة خيالية جميلة عن الحب والسحر",
+                price: "20 ريال",
+                rating: "⭐⭐⭐⭐",
+                icon: "👑"
+            }
+        ];
+
+        function displayBooks(booksToDisplay) {
+            const booksGrid = document.getElementById('booksGrid');
+            booksGrid.innerHTML = '';
+
+            if (booksToDisplay.length === 0) {
+                booksGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: white; font-size: 1.2em;">لم يتم العثور على كتب</p>';
+                return;
+            }
+
+            booksToDisplay.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-cover">${book.icon}</div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">بقلم: ${book.author}</div>
+                        <div class="book-category">${book.category}</div>
+                        <div class="book-description">${book.description}</div>
+                        <div class="book-rating">${book.rating}</div>
+                        <div class="book-price">${book.price}</div>
+                        <button class="btn">أضف إلى السلة</button>
+                    </div>
+                `;
+                booksGrid.appendChild(bookCard);
+            });
+        }
+
+        // عرض جميع الكتب عند التحميل
+        displayBooks(books);
+
+        // البحث عن الكتب
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredBooks = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) ||
+                book.author.toLowerCase().includes(searchTerm) ||
+                book.category.toLowerCase().includes(searchTerm)
+            );
+            displayBooks(filteredBooks);
+        });
+
+        // إضافة حدث للأزرار
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn')) {
+                alert('تم إضافة الكتاب إلى السلة بنجاح!');
+            }
+        });
+    </script>
+</body>
+</html>
